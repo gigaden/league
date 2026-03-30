@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: league-test
+  liquibase:
+    change-log: classpath:/db/changelog/changelog.yaml
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:6541/clients
+    username: postgres
+    password: postgres
+    jpa:
+      properties:
+        hibernate:
+          default_schema: entities
