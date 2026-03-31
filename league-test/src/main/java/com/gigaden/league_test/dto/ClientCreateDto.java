@@ -1,5 +1,6 @@
 package com.gigaden.league_test.dto;
 
+import com.gigaden.league_test.model.Gender;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -9,8 +10,7 @@ public record ClientCreateDto(
         @NotNull(message = "Полное имя должно быть указано")
         @NotBlank(message = "Поле полного имени не должно быть пустым")
         String fullName,
-        @Size(min = 1, max = 1, message = "Пол должен состоять из одного символа")
+
         @NotNull(message = "Пол должен быть указан")
-        @NotBlank(message = "Пол не должен быть пустым")
-        String gender) {
+        Gender gender) {
 }

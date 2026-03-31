@@ -4,6 +4,8 @@ import com.gigaden.league_test.dto.ClientCreateDto;
 import com.gigaden.league_test.dto.ClientResponseDto;
 import com.gigaden.league_test.dto.ClientUpdateDto;
 import com.gigaden.league_test.service.ClientService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.AllArgsConstructor;
@@ -28,6 +30,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("api/clients")
 @AllArgsConstructor
 @Slf4j
+@Tag(name = "Клиенты", description = "Контроллер для управления клиентами")
 public class ClientController {
 
     private final ClientService clientService;
@@ -36,6 +39,7 @@ public class ClientController {
      * Создаём нового клиента
      */
     @PostMapping
+    @Operation(summary = "Добавление клиента", description = "Добавление нового клиента в БД")
     public ResponseEntity<ClientResponseDto> createClient(@Valid @RequestBody ClientCreateDto dto) {
         log.info("Сохраняем клиента {}", dto);
         ClientResponseDto response = clientService.createClient(dto);
@@ -47,6 +51,7 @@ public class ClientController {
      * Получаем всех клиентов
      */
     @GetMapping
+    @Operation(summary = "Получение клиентов", description = "Получение клиентов из БД с пагинацией")
     public ResponseEntity<Page<ClientResponseDto>> getAllClients(@RequestParam(defaultValue = "0")
                                                                  @PositiveOrZero(message = "Значение страницы должно быть >= 0") int page,
                                                                  @RequestParam(defaultValue = "10")
@@ -59,8 +64,9 @@ public class ClientController {
 
     /**
      * Получаем клиента по id
-     * */
+     */
     @GetMapping("/{id}")
+    @Operation(summary = "Получение клиента", description = "Получение клиента из БД по его id")
     public ResponseEntity<ClientResponseDto> getClientById(@PathVariable Long id) {
         log.info("Получаем клиента с id {}", id);
         ClientResponseDto response = clientService.getClientById(id);
@@ -72,6 +78,7 @@ public class ClientController {
      * Обновляем клиента
      */
     @PutMapping("/{id}")
+    @Operation(summary = "Обновление клиента", description = "Обновление существующего клиента новыми данными")
     public ResponseEntity<ClientResponseDto> updateClient(@PathVariable Long id,
                                                           @Valid @RequestBody ClientUpdateDto updateDto) {
         log.info("Обновляем клиента с id {}", id);
@@ -82,8 +89,9 @@ public class ClientController {
 
     /**
      * Удаляем клиента по id
-     * */
+     */
     @DeleteMapping("/{id}")
+    @Operation(summary = "Удаление клиента", description = "Удаление клиента из БД по его id")
     public ResponseEntity<String> deleteClient(@PathVariable Long id) {
         log.info("Удаляем клиента с id {}", id);
         clientService.deleteClientById(id);

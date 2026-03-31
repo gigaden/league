@@ -36,17 +36,18 @@ public class Client {
     private String fullName;
 
     @Column(name = "gender", nullable = false)
-    private String gender;
+    @Enumerated(EnumType.STRING)
+    private Gender gender;
 
     @Column(name = "status", nullable = false)
     @Enumerated(EnumType.STRING)
     private ClientStatus status;
 
-    @Column(name ="create_dttm", nullable = false)
+    @Column(name = "create_dttm", nullable = false)
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime createdOn;
 
-    @Column(name ="modify_dttm", nullable = false)
+    @Column(name = "modify_dttm", nullable = false)
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime modifiedOn;
 }

@@ -4,11 +4,12 @@ import com.gigaden.league_test.dto.ClientResponseDto;
 import com.gigaden.league_test.model.Client;
 
 public final class ClientMapper {
-    private ClientMapper() {}
+    private ClientMapper() {
+    }
 
     /**
      * Маппим сырого клиента в респонс
-     * */
+     */
     public static ClientResponseDto mapClientToResponseDto(Client client) {
         return ClientResponseDto.builder()
                 .id(client.getId())

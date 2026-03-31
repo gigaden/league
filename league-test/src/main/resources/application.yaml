@@ -8,7 +8,3 @@ spring:
     url: jdbc:postgresql://localhost:6541/clients
     username: postgres
     password: postgres
-    jpa:
-      properties:
-        hibernate:
-          default_schema: entities

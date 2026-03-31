@@ -85,36 +85,75 @@ public class ClientServiceImpl implements ClientService {
     @Override
     @Transactional(readOnly = true)
     public ClientResponseDto getClientById(Long id) {
-        Client client = clientRepository.findById(id).orElseThrow(() -> {
-            log.error("Клиент с id {} не найден", id);
-            return new ClientNotFoundException(String.format("Клиент с id = %d не существует", id));
-        });
+        Client client = getClientOrThrow(id);
+        ClientResponseDto response = ClientMapper.mapClientToResponseDto(client);
         log.info("Получили клиента с id {}", id);
 
-        return ClientMapper.mapClientToResponseDto(client);
+        return response;
     }
 
+    /**
+     * Метод обновляет клиента
+     *
+     * @param id        - id клиента, которого нужно обновить
+     * @param updateDto - дто с новыми полями
+     */
     @Override
     @Transactional
     public ClientResponseDto updateClientById(Long id, ClientUpdateDto updateDto) {
-        return null;
+        Client oldClient = getClientOrThrow(id);
+        updateClientFields(oldClient, updateDto);
+        clientRepository.save(oldClient);
+
+        ClientResponseDto response = ClientMapper.mapClientToResponseDto(oldClient);
+        log.info("Клиент с id {} обновлён", id);
+
+        return response;
     }
 
     /**
      * Удаляем клиента по id
+     *
      * @param id - id клиента
      * @throws ClientNotFoundException - в случае, если клиент не найден
-     * */
+     */
     @Override
     @Transactional
     public void deleteClientById(Long id) {
-        Client client = clientRepository.findById(id).orElseThrow(() -> {
-            log.error("Клиент с id {} не найден", id);
-            return new ClientNotFoundException(String.format("Клиент с id = %d не существует", id));
-        });
-
+        Client client = getClientOrThrow(id);
         clientRepository.delete(client);
 
         log.info("Удалили клиента с id = {}", id);
+    }
+
+    /**
+     * Обновляем поля клиента
+     *
+     * @param oldClient - исходный клиент
+     * @param updateDto - дто с новыми полями
+     */
+    private void updateClientFields(Client oldClient, ClientUpdateDto updateDto) {
+        if (updateDto.fullName() != null) {
+            oldClient.setFullName(updateDto.fullName());
+        }
+        if (updateDto.gender() != null) {
+            oldClient.setGender(updateDto.gender());
+        }
+        if (updateDto.status() != null) {
+            oldClient.setStatus(updateDto.status());
+        }
+        oldClient.setModifiedOn(LocalDateTime.now());
+    }
+
+    /**
+     * Получает клиента из бд по id
+     *
+     * @param id - id клиента
+     */
+    private Client getClientOrThrow(Long id) {
+        return clientRepository.findById(id).orElseThrow(() -> {
+            log.error("Клиент с id {} не найден", id);
+            return new ClientNotFoundException(String.format("Клиент с id = %d не существует", id));
+        });
     }
 }
